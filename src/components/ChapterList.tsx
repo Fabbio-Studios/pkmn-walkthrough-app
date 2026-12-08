@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { CatalogChapter } from "@/lib/content";
+import { ArrowRightIcon } from "@/components/icons";
 
 // Divulgação progressiva (Kole Jain): mostrar o que o usuário precisa ver e
 // revelar mais conforme necessário. "Mostrar mais" é preferível a rolar uma
@@ -43,8 +44,8 @@ export function ChapterList({
                     {ch.locations}
                   </span>
                 </span>
-                <span aria-hidden className="text-lg font-black">
-                  →
+                <span aria-hidden className="shrink-0">
+                  <ArrowRightIcon className="h-5 w-5" />
                 </span>
               </span>
             </Link>

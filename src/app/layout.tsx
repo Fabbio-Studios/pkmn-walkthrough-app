@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { PokeballIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Walkthroughs Pokémon",
@@ -17,8 +18,9 @@ export default function RootLayout({
           <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-2">
             <a
               href="/"
-              className="inline-flex min-h-11 items-center text-lg font-black tracking-tight"
+              className="inline-flex min-h-11 items-center gap-2 text-lg font-black tracking-tight"
             >
+              <PokeballIcon className="h-7 w-7" />
               WALKTHROUGHS <span className="text-[#E3350D]">POKÉMON</span>
             </a>
             <span className="nb-chip bg-white px-2 py-0.5 text-xs font-bold">

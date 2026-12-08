@@ -9,6 +9,7 @@ import {
   GAMES,
 } from "@/lib/content";
 import { BlockRenderer } from "@/components/BlockRenderer";
+import { ArrowLeftIcon, ArrowRightIcon } from "@/components/icons";
 
 export function generateStaticParams() {
   return GAMES.filter((g) => g.readable).flatMap((g) =>
@@ -42,9 +43,10 @@ export default async function ChapterPage({
     <div>
       <Link
         href={`/${slug}`}
-        className="inline-flex min-h-11 items-center text-sm font-bold underline"
+        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold underline"
       >
-        ← {game.shortTitle} · todos os capítulos
+        <ArrowLeftIcon className="h-4 w-4" />
+        {game.shortTitle} · todos os capítulos
       </Link>
 
       <header
@@ -84,7 +86,7 @@ export default async function ChapterPage({
               {section.title}
             </h2>
             {section.blocks.map((block, j) => (
-              <BlockRenderer key={j} block={block} />
+              <BlockRenderer key={j} block={block} gameSlug={slug} />
             ))}
           </section>
         ))}
@@ -95,21 +97,24 @@ export default async function ChapterPage({
         {prev ? (
           <Link
             href={`/${slug}/${prev}`}
-            className="nb-btn bg-white px-4 py-2 text-sm font-bold"
+            className="nb-btn gap-1.5 bg-white px-4 py-2 text-sm font-bold"
           >
-            ← Parte {prev}
+            <ArrowLeftIcon className="h-4 w-4" />
+            Parte {prev}
           </Link>
         ) : (
-          <span className="nb-btn px-4 py-2 text-sm font-bold" aria-disabled="true">
-            ← Parte anterior
+          <span className="nb-btn gap-1.5 px-4 py-2 text-sm font-bold" aria-disabled="true">
+            <ArrowLeftIcon className="h-4 w-4" />
+            Parte anterior
           </span>
         )}
         {next ? (
           <Link
             href={`/${slug}/${next}`}
-            className="nb-btn bg-black px-4 py-2 text-sm font-bold text-white"
+            className="nb-btn gap-1.5 bg-black px-4 py-2 text-sm font-bold text-white"
           >
-            Parte {next} →
+            Parte {next}
+            <ArrowRightIcon className="h-4 w-4" />
           </Link>
         ) : (
           <Link

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { GAMES, chapterCount, totalChapters } from "@/lib/content";
+import { coverSrc } from "@/lib/media";
+import { BookOpenIcon, ClockIcon } from "@/components/icons";
 
 export default function Home() {
   return (
@@ -44,11 +46,21 @@ export default function Home() {
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {GAMES.map((game) => {
           const count = chapterCount(game.slug);
+          const cover = coverSrc(game.slug);
           const card = (
             <article
               className="nb-card nb-card-interactive overflow-hidden bg-white"
               style={{ borderTopWidth: 6, borderTopColor: game.color }}
             >
+              {cover ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={cover}
+                  alt={`Capa de ${game.title}`}
+                  loading="lazy"
+                  className="h-28 w-full border-b-2 border-black object-cover object-top"
+                />
+              ) : null}
               <div className="p-4">
                 <div className="flex items-start justify-between gap-2">
                   <h3
@@ -68,14 +80,16 @@ export default function Home() {
                   {game.platform} · {game.generation} · {game.region}
                 </p>
                 {game.readable ? (
-                  <span className="nb-btn mt-4 bg-black px-4 py-2 text-sm font-bold text-white">
-                    Ler o detonado →
+                  <span className="nb-btn mt-4 gap-1.5 bg-black px-4 py-2 text-sm font-bold text-white">
+                    <BookOpenIcon className="h-4 w-4" />
+                    Ler o detonado
                   </span>
                 ) : (
                   <span
                     aria-disabled="true"
-                    className="mt-4 inline-flex min-h-11 items-center rounded-full border-2 border-dashed border-neutral-400 px-4 py-2 text-sm font-bold text-neutral-500"
+                    className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-dashed border-neutral-400 px-4 py-2 text-sm font-bold text-neutral-500"
                   >
+                    <ClockIcon className="h-4 w-4" />
                     Em breve
                   </span>
                 )}

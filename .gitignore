@@ -5,6 +5,9 @@
 /.next/
 /out/
 
+# media decodificada em build (derivada dos shards em src/data/media/)
+/public/media/
+
 # production
 /build
 

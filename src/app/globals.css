@@ -151,6 +151,28 @@ button:focus-visible,
   text-decoration: underline;
 }
 
+/* Sprites de Pokémon e itens: pixel art sem suavização, alinhados ao texto. */
+.sprite {
+  image-rendering: pixelated;
+}
+
+.chapter-body .wt-inline-img {
+  display: inline-block;
+  width: 1.75rem;
+  height: 1.75rem;
+  object-fit: contain;
+  image-rendering: pixelated;
+  vertical-align: -0.4rem;
+  margin: 0 0.1rem;
+}
+
+/* Figuras do detonado dentro de tabelas: cabem na célula. */
+.chapter-body td .wt-inline-img,
+.chapter-body th .wt-inline-img {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
 /* Respeita quem desliga animações: nenhuma micro-interação sem função. */
 @media (prefers-reduced-motion: reduce) {
   *,
