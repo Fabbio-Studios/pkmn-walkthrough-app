@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f7f4ee;
+  --ink: #050304;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Neo-brutalist tokens: thick black borders, hard shadows, flat color. */
+.nb-card {
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.nb-btn {
+  border: 2px solid var(--ink);
+  border-radius: 9999px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.nb-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.nb-chip {
+  border: 2px solid var(--ink);
+  border-radius: 9999px;
+}
+
+/* Chapter reading: tables and links from the bundled walkthrough data. */
+.chapter-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.875rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.chapter-body th,
+.chapter-body td {
+  border: 2px solid var(--ink);
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.chapter-body th {
+  background: #e9e4d8;
+}
+
+.chapter-body a {
+  color: #1d4ed8;
+  text-decoration: underline;
+}

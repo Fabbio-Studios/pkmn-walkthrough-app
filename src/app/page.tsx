@@ -1,0 +1,78 @@
+import Link from "next/link";
+import { GAMES, chapterCount, totalChapters } from "@/lib/content";
+
+export default function Home() {
+  return (
+    <div>
+      <section className="nb-card bg-white p-5">
+        <h1 className="text-2xl font-black leading-tight">
+          Todos os detonados principais, no bolso.
+        </h1>
+        <p className="mt-2 text-sm leading-relaxed text-neutral-700">
+          Escolha o jogo e leia o detonado completo, capítulo por capítulo, com
+          o texto formatado para o celular. Neste primeiro ciclo, a leitura de
+          capítulos está disponível para{" "}
+          <strong>FireRed &amp; LeafGreen</strong>; os outros jogos entram nos
+          próximos ciclos.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <span className="nb-chip bg-[#6BFD3C] px-3 py-1 text-xs font-bold">
+            {GAMES.length} jogos
+          </span>
+          <span className="nb-chip bg-[#65E4FF] px-3 py-1 text-xs font-bold">
+            {totalChapters()} capítulos
+          </span>
+          <span className="nb-chip bg-[#EF81EF] px-3 py-1 text-xs font-bold">
+            Sem busca ao vivo
+          </span>
+        </div>
+      </section>
+
+      <h2 className="mt-8 text-lg font-black">Jogos</h2>
+      <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {GAMES.map((game) => {
+          const count = chapterCount(game.slug);
+          const card = (
+            <article
+              className="nb-card overflow-hidden bg-white"
+              style={{ borderTopWidth: 6, borderTopColor: game.color }}
+            >
+              <div className="p-4">
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="text-base font-black leading-snug">
+                    {game.title}
+                  </h3>
+                  <span
+                    className="nb-chip shrink-0 px-2 py-0.5 text-xs font-bold text-white"
+                    style={{ background: game.color }}
+                  >
+                    {count} capítulos
+                  </span>
+                </div>
+                <p className="mt-2 text-xs font-bold text-neutral-600">
+                  {game.platform} · {game.generation} · {game.region}
+                </p>
+                {game.readable ? (
+                  <span className="nb-btn mt-4 inline-block bg-black px-4 py-2 text-sm font-bold text-white">
+                    Ler o detonado →
+                  </span>
+                ) : (
+                  <span className="mt-4 inline-block rounded-full border-2 border-dashed border-neutral-400 px-4 py-2 text-sm font-bold text-neutral-500">
+                    Em breve
+                  </span>
+                )}
+              </div>
+            </article>
+          );
+          return game.readable ? (
+            <Link key={game.slug} href={`/${game.slug}`} className="block">
+              {card}
+            </Link>
+          ) : (
+            <div key={game.slug}>{card}</div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
