@@ -14,8 +14,11 @@ export default function RootLayout({
     <html lang="pt-BR">
       <body className="min-h-screen">
         <header className="border-b-2 border-black bg-[#F7F4EE]">
-          <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
-            <a href="/" className="text-lg font-black tracking-tight">
+          <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-2">
+            <a
+              href="/"
+              className="inline-flex min-h-11 items-center text-lg font-black tracking-tight"
+            >
               WALKTHROUGHS <span className="text-[#E3350D]">POKÉMON</span>
             </a>
             <span className="nb-chip bg-white px-2 py-0.5 text-xs font-bold">
@@ -23,8 +26,9 @@ export default function RootLayout({
             </span>
           </div>
         </header>
-        <main className="mx-auto max-w-3xl px-4 py-6">{children}</main>
-        <footer className="mx-auto max-w-3xl px-4 pb-8 text-center text-xs text-neutral-600">
+        {/* 32 px entre a seção do conteúdo e o rodapé; 32 px de respiro. */}
+        <main className="mx-auto max-w-3xl px-4 py-8">{children}</main>
+        <footer className="mx-auto max-w-3xl px-4 pb-8 text-center text-xs text-secondary">
           Conteúdo dos detonados: Bulbapedia (Appendix). Dados embutidos no
           app — sem busca ao vivo na hora da leitura.
         </footer>

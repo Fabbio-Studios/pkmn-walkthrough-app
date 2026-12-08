@@ -97,10 +97,10 @@ export function BlockRenderer({ block }: { block: Block }) {
           <p className="text-2xl" aria-hidden>
             🖼️
           </p>
-          <figcaption className="mt-1 text-xs font-bold text-neutral-700">
+          <figcaption className="mt-1 text-xs font-bold text-secondary">
             {block.caption || block.alt || "Imagem do detonado"}
           </figcaption>
-          <p className="text-[11px] text-neutral-500">
+          <p className="text-[11px] text-secondary">
             Imagem disponível em um próximo ciclo.
           </p>
         </figure>
@@ -112,32 +112,34 @@ export function BlockRenderer({ block }: { block: Block }) {
             {block.trainerClass ? `${block.trainerClass} ` : ""}
             {block.name}
             {block.location ? (
-              <span className="ml-2 text-xs font-bold text-neutral-600">
+              <span className="ml-2 text-xs font-bold text-secondary">
                 · {block.location}
               </span>
             ) : null}
           </figcaption>
           {block.reward ? (
-            <p className="mt-1 text-xs font-bold text-neutral-700">
+            <p className="mt-1 text-xs font-bold text-secondary">
               Recompensa: {block.reward}
             </p>
           ) : null}
-          <ul className="mt-3 space-y-2">
+          {/* Sem cards aninhados (Kole Jain): as linhas do time são separadas
+              por divisórias, sem padding sobre padding dentro do card. */}
+          <ul className="mt-3 divide-y-2 divide-black/10">
             {block.pokemon.map((pkmn) => (
               <li
                 key={`${pkmn.name}-${pkmn.level}`}
-                className="rounded-lg border-2 border-black bg-[#F7F4EE] p-3"
+                className="py-3 first:pt-1 last:pb-1"
               >
                 <p className="text-sm font-black">
                   {pkmn.name}{" "}
-                  <span className="text-xs font-bold text-neutral-600">
+                  <span className="text-xs font-bold text-secondary">
                     Nv. {pkmn.level}
                     {pkmn.gender ? ` ${pkmn.gender}` : ""}
                     {pkmn.ability ? ` · ${pkmn.ability}` : ""}
                     {pkmn.heldItem ? ` · segura ${pkmn.heldItem}` : ""}
                   </span>
                 </p>
-                <p className="mt-0.5 text-xs font-bold text-neutral-600">
+                <p className="mt-0.5 text-xs font-bold text-secondary">
                   {pkmn.types.join(" / ")}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed">

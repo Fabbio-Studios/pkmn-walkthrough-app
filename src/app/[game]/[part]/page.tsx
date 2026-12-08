@@ -35,22 +35,28 @@ export default async function ChapterPage({
 
   return (
     <div>
-      <Link href={`/${slug}`} className="text-sm font-bold underline">
+      <Link
+        href={`/${slug}`}
+        className="inline-flex min-h-11 items-center text-sm font-bold underline"
+      >
         ← {game.shortTitle} · todos os capítulos
       </Link>
 
       <header
-        className="nb-card mt-3 bg-white p-5"
+        className="nb-card mt-4 bg-white p-5"
         style={{ borderTopWidth: 6, borderTopColor: game.color }}
       >
-        <p className="text-xs font-black uppercase tracking-wide text-neutral-600">
+        <p className="text-xs font-black uppercase tracking-wide text-secondary">
           Parte {part} de {total}
           {meta.postGame ? " · Pós-jogo" : ""}
         </p>
-        <h1 className="mt-1 text-xl font-black leading-tight">
+        <h1
+          className="mt-1 font-black"
+          style={{ fontSize: "var(--fs-xl)" }}
+        >
           {meta.locations}
         </h1>
-        <p className="mt-1 text-xs text-neutral-600">
+        <p className="mt-1 text-xs text-secondary">
           Fonte:{" "}
           <a
             href={chapterSourceUrl(game, part)}
@@ -63,10 +69,13 @@ export default async function ChapterPage({
         </p>
       </header>
 
-      <article className="chapter-body mt-6">
+      <article className="chapter-body mt-8">
         {chapter.sections.map((section, i) => (
-          <section key={`${section.title}-${i}`} className="mb-6">
-            <h2 className="mb-3 border-b-2 border-black pb-1 text-xl font-black">
+          <section key={`${section.title}-${i}`} className="mb-8">
+            <h2
+              className="mb-3 border-b-2 border-black pb-1 font-black"
+              style={{ fontSize: "var(--fs-xl)" }}
+            >
               {section.title}
             </h2>
             {section.blocks.map((block, j) => (
@@ -76,6 +85,7 @@ export default async function ChapterPage({
         ))}
       </article>
 
+      {/* Uma função por tela: só navegar entre capítulos. */}
       <nav className="mt-8 flex items-center justify-between gap-3">
         {prev ? (
           <Link
@@ -85,7 +95,9 @@ export default async function ChapterPage({
             ← Parte {prev}
           </Link>
         ) : (
-          <span />
+          <span className="nb-btn px-4 py-2 text-sm font-bold" aria-disabled="true">
+            ← Parte anterior
+          </span>
         )}
         {next ? (
           <Link
