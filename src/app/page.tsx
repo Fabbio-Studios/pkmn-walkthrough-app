@@ -14,10 +14,12 @@ export default function Home() {
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-secondary">
           Escolha o jogo e leia o detonado completo, capítulo por capítulo, com
-          o texto formatado para o celular. Neste primeiro ciclo, a leitura de
-          capítulos está disponível para{" "}
-          <strong className="text-black">FireRed &amp; LeafGreen</strong>; os
-          outros jogos entram nos próximos ciclos.
+          o texto formatado para o celular. A leitura de capítulos está
+          disponível para{" "}
+          <strong className="text-black">
+            FireRed &amp; LeafGreen, Emerald e Platinum
+          </strong>
+          ; os outros jogos entram nos próximos ciclos.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <span className="nb-chip bg-[#6BFD3C] px-3 py-1 text-xs font-bold">

@@ -6,12 +6,17 @@ import {
   chapterSourceUrl,
   gameBySlug,
   getChapter,
+  GAMES,
 } from "@/lib/content";
 import { BlockRenderer } from "@/components/BlockRenderer";
 
 export function generateStaticParams() {
-  const parts = catalog["firered-leafgreen"] ?? [];
-  return parts.map((ch) => ({ game: "firered-leafgreen", part: String(ch.part) }));
+  return GAMES.filter((g) => g.readable).flatMap((g) =>
+    (catalog[g.slug] ?? []).map((ch) => ({
+      game: g.slug,
+      part: String(ch.part),
+    })),
+  );
 }
 
 export default async function ChapterPage({

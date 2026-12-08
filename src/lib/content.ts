@@ -1,5 +1,7 @@
 import catalogRaw from "../data/catalog.json";
 import fireredLeafgreenRaw from "../data/firered-leafgreen.json";
+import emeraldRaw from "../data/emerald.json";
+import platinumRaw from "../data/platinum.json";
 
 export type CatalogChapter = {
   part: number;
@@ -52,7 +54,7 @@ export const GAMES: GameMeta[] = [
     colorSoft: "#D9F5E3",
     sourceUrl:
       "https://bulbapedia.bulbagarden.net/wiki/Walkthrough:Pok%C3%A9mon_Emerald",
-    readable: false,
+    readable: true,
   },
   {
     slug: "firered-leafgreen",
@@ -91,7 +93,7 @@ export const GAMES: GameMeta[] = [
     colorSoft: "#E7E4F2",
     sourceUrl:
       "https://bulbapedia.bulbagarden.net/wiki/Walkthrough:Pok%C3%A9mon_Platinum",
-    readable: false,
+    readable: true,
   },
   {
     slug: "heartgold-soulsilver",
@@ -234,13 +236,16 @@ export type Section = { title: string; blocks: Block[] };
 
 export type Chapter = { sections: Section[] };
 
-type FireredLeafgreenData = Record<string, Chapter>;
+type GameChapterData = Record<string, Chapter>;
 
-const fireredLeafgreen = fireredLeafgreenRaw as FireredLeafgreenData;
+const gameData: Record<string, GameChapterData> = {
+  "firered-leafgreen": fireredLeafgreenRaw as GameChapterData,
+  emerald: emeraldRaw as GameChapterData,
+  platinum: platinumRaw as GameChapterData,
+};
 
 export function getChapter(slug: string, part: number): Chapter | null {
-  if (slug !== "firered-leafgreen") return null;
-  return fireredLeafgreen[String(part)] ?? null;
+  return gameData[slug]?.[String(part)] ?? null;
 }
 
 export function chapterSourceUrl(game: GameMeta, part: number): string {

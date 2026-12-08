@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { catalog, gameBySlug, chapterCount } from "@/lib/content";
+import { catalog, gameBySlug, chapterCount, GAMES } from "@/lib/content";
 import { ChapterList } from "@/components/ChapterList";
 
 export function generateStaticParams() {
-  return [{ game: "firered-leafgreen" }];
+  return GAMES.filter((g) => g.readable).map((g) => ({ game: g.slug }));
 }
 
 export default async function GamePage({
